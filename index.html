@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Xthor Powerhouse</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <img src="./icon.svg" alt="Xthor Powerhouse Icon" width="200">
+    <nav class="nav-links" aria-label="Navegación principal">
+      <div>
+        <a href="#legado">LEGADO</a>
+        <img src="./arrow.svg" class="img-arrow-icon" alt="">
+      </div>
+      <div>
+        <a href="#sistema">SISTEMA</a>
+        <img src="./arrow.svg" class="img-arrow-icon" alt="">
+      </div>
+      <div>
+        <a href="#contacto">CONTACTO</a>
+        <img src="./arrow.svg" class="img-arrow-icon" alt="">
+      </div>
+      <button type="button" class="cta-button">ÚNETE ONLINE</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="./video-gym.webm" type="video/webm">
+        <source src="./VideoGYM.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <img src="./be-your-own-hero.png" alt="Be Your Own Hero - Xthor Powerhouse" class="hero-logo">
+        <a href="#contenido" class="cta-button">
+          ÚNETE HOY
+          <img src="./arrow.svg" class="img-arrow-icon" alt="">
+        </a>
+      </div>
+    </section>
+
+    <!-- Sección de Precio Único -->
+    <section id="contenido" class="content">
+      <img class="plan-side-image" src="./culturista.png" alt="Culturista Xthor Powerhouse">
+
+      <div class="plan-section">
+        <h2 class="plan-title">ENTRENA CON NOSOTROS</h2>
+        <p class="plan-subtitle">
+          Sin niveles ni letra pequeña. Un único pase con acceso total a toda la maquinaria, 
+          zona de fuerza libre y el ambiente real de entrenamiento de Xthor Powerhouse.
+        </p>
+
+        <article class="plan-card">
+          <div class="plan-card-top">
+            <span class="plan-name">ACCESO TOTAL</span>
+            <span class="plan-badge">TARIFA ÚNICA</span>
+          </div>
+
+          <div class="plan-price">
+            <span class="amount">60€</span>
+            <span class="period">/mes</span>
+          </div>
+
+          <p class="plan-desc">
+            Acceso ilimitado al club todos los días, zona de peso libre, máquinas de alto rendimiento y apoyo en tu entrenamiento físico.
+          </p>
+
+          <div class="plan-card-footer">
+            <a href="#contacto" class="plan-info-link">Más información</a>
+            <button type="button" class="plan-btn">Inscríbete</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script>
+    const lenis = new Lenis({
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      anchors: true
+    });
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  </script>
+</body>
+</html>

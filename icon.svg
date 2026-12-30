@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="100%" height="100%">
+  <style>
+    
+    .logo-text {
+      font-family: 'Alfa Slab One', 'Rockwell Extra Bold', 'Rockwell', 'Georgia', serif;
+      font-weight: 900;
+      fill: #FFFFFF; /* Cambia a #FFD100 para la versión en amarillo */
+      letter-spacing: 0.03em;
+      text-anchor: middle;
+    }
+    .reg-mark {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      fill: #FFFFFF; /* Cambia a #FFD100 si usas la versión en amarillo */
+    }
+  </style>
+
+  
+  <g transform="translate(210, 56) scale(1.38, 0.85)">
+    <text x="0" y="0" font-size="52" class="logo-text">XTHOR</text>
+  </g>
+
+  
+  <g transform="translate(210, 96) scale(1.38, 0.85)">
+    <text x="0" y="0" font-size="30" class="logo-text">POWERHOUSE</text>
+  </g>
+
+  
+  <text x="385" y="95" font-size="11" class="reg-mark">®</text>
+</svg>
