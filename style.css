@@ -321,27 +321,39 @@ video {
 
 /* ================= MEDIA QUERIES ESCALONADAS ================= */
 
-/* Portátiles grandes (<= 1500px): reduce un poco el ancho del culturista */
-@media (max-width: 1500px) {
+/* Pantallas de escritorio estándar (<= 1750px, incluye ~1537px) */
+@media (max-width: 1750px) {
     .plan-side-image {
-        width: 720px;
-        left: -30px;
+        width: 780px;
+        left: -40px;
     }
 
     .plan-section {
-        margin-left: 160px;
+        margin-left: 260px;
+    }
+}
+
+/* Portátiles grandes (<= 1500px): reduce un poco más el ancho del culturista */
+@media (max-width: 1500px) {
+    .plan-side-image {
+        width: 680px;
+        left: -50px;
+    }
+
+    .plan-section {
+        margin-left: 240px;
     }
 }
 
 /* Portátiles medianos (<= 1280px): lo pega más a la izquierda para no tocar la tarjeta */
 @media (max-width: 1280px) {
     .plan-side-image {
-        width: 580px;
+        width: 560px;
         left: -60px;
     }
 
     .plan-section {
-        margin-left: 200px;
+        margin-left: 220px;
     }
 }
 
