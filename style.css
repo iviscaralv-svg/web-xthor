@@ -438,7 +438,6 @@ video {
     height: auto;
     display: block;
     margin: 0 auto 20px;
-    filter: invert(1);
 }
 
 .system-subtitle {
