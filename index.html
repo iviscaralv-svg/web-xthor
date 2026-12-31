@@ -11,22 +11,19 @@
     <img src="./icon.svg" alt="Xthor Powerhouse Icon" width="200">
     <nav class="nav-links" aria-label="Navegación principal">
       <div>
-        <a href="#legado">LEGADO</a>
+        <a href="#legado">INSTALACIONES</a>
         <img src="./arrow.svg" class="img-arrow-icon" alt="">
       </div>
       <div>
-        <a href="#sistema">SISTEMA</a>
+        <a href="#sistema">HORARIO</a>
         <img src="./arrow.svg" class="img-arrow-icon" alt="">
       </div>
-      <div>
-        <a href="#contacto">CONTACTO</a>
-        <img src="./arrow.svg" class="img-arrow-icon" alt="">
-      </div>
-      <button type="button" class="cta-button">ÚNETE ONLINE</button>
+      <a href="#contenido" class="cta-button">ÚNETE ONLINE</a>
     </nav>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <video autoplay muted loop playsinline preload="auto">
         <source src="./video-gym.webm" type="video/webm">
@@ -64,17 +61,90 @@
           </div>
 
           <p class="plan-desc">
-            Acceso ilimitado al club todos los días, zona de peso libre, máquinas de alto rendimiento y apoyo en tu entrenamiento físico.
+            Acceso ilimitado al club los 365 días del año, 24 horas al día. Zona de peso libre y más de 100 máquinas de alto rendimiento.
           </p>
 
           <div class="plan-card-footer">
-            <a href="#contacto" class="plan-info-link">Más información</a>
+            <a href="#sistema" class="plan-info-link">Más información</a>
             <button type="button" class="plan-btn">Inscríbete</button>
           </div>
         </article>
       </div>
     </section>
+
+    <!-- Sección Instalaciones -->
+    <section id="legado" class="legacy-section">
+      <div class="legacy-content">
+        <h2 class="legacy-title">INSTALACIONES</h2>
+        <p class="legacy-desc">
+          1.000 m² de espacio industrial, más de 100 máquinas de fuerza y zona de peso libre.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" data-target="1000" data-suffix="m²" data-format="es">0m²</span>
+            <span class="stat-label">De instalaciones</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" data-target="100" data-prefix="+">+0</span>
+            <span class="stat-label">Máquinas de fuerza</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Horario 24h / 365 días (colores invertidos) -->
+    <section id="sistema" class="system-section">
+      <div class="section-inner">
+        <img src="entrena.svg" alt="Entrena cuando quieras">
+        <p class="system-subtitle">
+          24 horas al día, 365 días al año.
+        </p>
+      </div>
+    </section>
   </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="./icon.svg" alt="Xthor Powerhouse" class="footer-logo">
+        <p>Be Your Own Hero. Club de fuerza e hipertrofia abierto 24 horas los 365 días del año.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>CLUB</h4>
+        <ul>
+          <li><a href="#contenido">Membresía</a></li>
+          <li><a href="#legado">Instalaciones</a></li>
+          <li><a href="#sistema">Horario 24h</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>LEGAL</h4>
+        <ul>
+          <li><a href="#">Aviso legal</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Términos y condiciones</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>SÍGUENOS</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Xthor Powerhouse. Todos los derechos reservados.</span>
+      <span>Entrenamiento real. Sin excusas.</span>
+    </div>
+  </footer>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script>
@@ -90,6 +160,51 @@
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
+
+    // Animación de contadores al hacer scroll hasta la sección #legado
+    const counters = document.querySelectorAll('.stat-number[data-target]');
+    const legacySection = document.getElementById('legado');
+    let countersStarted = false;
+
+    function animateCounters() {
+      counters.forEach((counter) => {
+        const target = parseInt(counter.dataset.target, 10);
+        const prefix = counter.dataset.prefix || '';
+        const suffix = counter.dataset.suffix || '';
+        const useEsFormat = counter.dataset.format === 'es';
+        const duration = 1800; // milisegundos
+        const startTime = performance.now();
+
+        function update(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.floor(eased * target);
+          const formatted = useEsFormat ? current.toLocaleString('es-ES') : current;
+          counter.textContent = `${prefix}${formatted}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            const finalVal = useEsFormat ? target.toLocaleString('es-ES') : target;
+            counter.textContent = `${prefix}${finalVal}${suffix}`;
+          }
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && !countersStarted) {
+          countersStarted = true;
+          animateCounters();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+
+    if (legacySection) observer.observe(legacySection);
   </script>
 </body>
 </html>

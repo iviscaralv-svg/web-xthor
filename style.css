@@ -28,12 +28,12 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 clamp(16px, 5vw, 120px);
-    gap: 16px;
+    padding: 0 clamp(14px, 5vw, 120px);
+    gap: 12px;
 }
 
 header>img {
-    height: clamp(32px, 4vw, 45px);
+    height: clamp(28px, 4vw, 45px);
     width: auto;
     flex-shrink: 0;
 }
@@ -73,8 +73,8 @@ header>img {
     cursor: pointer;
     font-family: "Antonio", sans-serif;
     font-weight: 700;
-    font-size: clamp(18px, 2vw, 25px);
-    height: 46px;
+    font-size: clamp(16px, 2vw, 25px);
+    height: clamp(40px, 5vw, 46px);
     padding: 0 clamp(12px, 1.8vw, 20px);
     margin-left: clamp(8px, 2vw, 40px);
     text-decoration: none;
@@ -104,7 +104,8 @@ main {
     align-items: center;
     width: 100%;
     height: calc(100vh - 70px);
-    min-height: 520px;
+    height: calc(100svh - 70px);
+    min-height: 480px;
     overflow: hidden;
 }
 
@@ -125,8 +126,9 @@ video {
     align-items: center;
     color: #fff;
     text-align: center;
-    padding: 24px;
-    gap: 23px;
+    padding: clamp(16px, 4vw, 24px);
+    gap: clamp(18px, 3vw, 26px);
+    width: 100%;
 }
 
 .hero-logo {
@@ -140,26 +142,41 @@ video {
     border: 3px solid #000;
     color: #000;
     height: auto;
-    padding: 14px 32px;
-    font-size: clamp(30px, 5vw, 45px);
+    padding: clamp(10px, 2vw, 14px) clamp(22px, 4vw, 32px);
+    font-size: clamp(24px, 5vw, 45px);
     display: flex;
     justify-content: center;
     align-items: center;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 
 .hero-content .cta-button img {
     filter: invert(1);
-    width: 26px;
-    height: 26px;
+    width: clamp(20px, 3vw, 26px);
+    height: clamp(20px, 3vw, 26px);
     margin-left: 10px;
     transform: translateY(2px) rotate(-90deg);
+    transition: filter 0.25s ease, transform 0.25s ease;
 }
 
-/* ================= SECCIÓN MEMBRESÍA (ESCRITORIO GRANDE) ================= */
+.hero-content .cta-button:hover {
+    background-color: #2554b8;
+    border-color: #2554b8;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+.hero-content .cta-button:hover img {
+    filter: invert(0);
+    transform: translateY(2px) translateX(5px) rotate(-90deg);
+}
+
+/* ================= SECCIÓN MEMBRESÍA ================= */
 .content {
     position: relative;
     min-height: 100vh;
-    padding: 90px clamp(16px, 5vw, 120px) 0;
+    min-height: 100svh;
+    padding: clamp(64px, 8vw, 96px) clamp(16px, 5vw, 120px) 0;
     scroll-margin-top: 70px;
     background-color: #fff;
     color: #000;
@@ -187,7 +204,7 @@ video {
     z-index: 2;
     width: 100%;
     max-width: 680px;
-    padding-bottom: 90px;
+    padding-bottom: clamp(64px, 8vw, 96px);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -196,19 +213,20 @@ video {
 
 .plan-title {
     font-family: "Antonio", sans-serif;
-    font-size: clamp(40px, 6vw, 68px);
+    font-size: clamp(36px, 6vw, 68px);
     font-weight: 700;
     margin: 0 0 14px 0;
     letter-spacing: 1px;
+    line-height: 1.05;
     color: #000;
 }
 
 .plan-subtitle {
-    font-size: 16px;
+    font-size: clamp(15px, 1.5vw, 16px);
     line-height: 1.5;
     color: #444;
     max-width: 520px;
-    margin: 0 0 42px 0;
+    margin: 0 0 clamp(28px, 4vw, 42px) 0;
 }
 
 .plan-card {
@@ -216,7 +234,7 @@ video {
     background: linear-gradient(155deg, #0b0e17 0%, #142b5c 100%);
     color: #fff;
     border: 3px solid #000;
-    padding: 32px 28px;
+    padding: clamp(24px, 4vw, 32px) clamp(20px, 3.5vw, 28px);
     text-align: left;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
     display: flex;
@@ -228,12 +246,13 @@ video {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .plan-name {
     font-family: "Antonio", sans-serif;
-    font-size: 26px;
+    font-size: clamp(22px, 3vw, 26px);
     font-weight: 700;
     letter-spacing: 1px;
     color: #fff;
@@ -258,7 +277,7 @@ video {
 
 .plan-price .amount {
     font-family: "Antonio", sans-serif;
-    font-size: 56px;
+    font-size: clamp(46px, 7vw, 56px);
     font-weight: 700;
     color: #ffffff;
     line-height: 1;
@@ -319,9 +338,190 @@ video {
     transform: translateY(-2px);
 }
 
-/* ================= MEDIA QUERIES ESCALONADAS ================= */
+/* ================= UTILIDADES DE SECCIÓN ================= */
+.section-inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
 
-/* Pantallas de escritorio estándar (<= 1750px, incluye ~1537px) */
+/* ================= SECCIÓN INSTALACIONES ================= */
+.legacy-section {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    padding: clamp(72px, 10vw, 120px) clamp(20px, 6vw, 100px);
+    scroll-margin-top: 70px;
+    background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.72) 45%, rgba(0, 0, 0, 0.25) 100%),
+        url('./background.png') center / cover no-repeat;
+    border: none;
+    overflow: hidden;
+    min-height: clamp(520px, 75vh, 820px);
+    display: flex;
+    align-items: center;
+}
+
+.legacy-content {
+    width: 100%;
+    max-width: 780px;
+    text-align: left;
+}
+
+.legacy-title {
+    font-family: "Antonio", sans-serif;
+    font-size: clamp(52px, 8.5vw, 128px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0 0 18px 0;
+    line-height: 0.95;
+    color: #3b82f6;
+    text-transform: uppercase;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+}
+
+.legacy-desc {
+    font-size: clamp(17px, 1.9vw, 24px);
+    font-weight: 500;
+    line-height: 1.45;
+    color: #ffffff;
+    max-width: 560px;
+    margin: 0 0 clamp(36px, 5vw, 52px) 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(180px, 300px));
+    gap: clamp(24px, 4vw, 44px);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.45);
+    background: transparent;
+}
+
+.stat-number {
+    font-family: "Antonio", sans-serif;
+    font-size: clamp(46px, 6vw, 82px);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+}
+
+.stat-label {
+    font-size: clamp(14px, 1.4vw, 16px);
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+/* ================= SECCIÓN HORARIO 24H ================= */
+.system-section {
+    background-color: #ffffff;
+    color: #000000;
+    padding: clamp(64px, 8vw, 96px) clamp(16px, 5vw, 120px);
+    scroll-margin-top: 70px;
+    text-align: center;
+}
+
+.system-section img {
+    width: min(850px, 100%);
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+    filter: invert(1);
+}
+
+.system-subtitle {
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height: 1.5;
+    color: #333333;
+    max-width: 560px;
+    margin: 14px auto 0;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+    background-color: #000;
+    color: #fff;
+    padding: clamp(48px, 6vw, 64px) clamp(16px, 5vw, 120px) 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: clamp(28px, 4vw, 40px);
+    padding-bottom: clamp(32px, 5vw, 48px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-logo {
+    height: clamp(32px, 4vw, 40px);
+    width: auto;
+    margin-bottom: 14px;
+}
+
+.footer-brand p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #94a3b8;
+    max-width: 300px;
+    margin: 0;
+}
+
+.footer-col h4 {
+    font-family: "Antonio", sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin: 0 0 16px 0;
+    color: #fff;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-col a {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease;
+}
+
+.footer-col a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* ================= MEDIA QUERIES ESCALONADAS ================= */
 @media (max-width: 1750px) {
     .plan-side-image {
         width: 780px;
@@ -333,7 +533,6 @@ video {
     }
 }
 
-/* Portátiles grandes (<= 1500px): reduce un poco más el ancho del culturista */
 @media (max-width: 1500px) {
     .plan-side-image {
         width: 680px;
@@ -345,7 +544,6 @@ video {
     }
 }
 
-/* Portátiles medianos (<= 1280px): lo pega más a la izquierda para no tocar la tarjeta */
 @media (max-width: 1280px) {
     .plan-side-image {
         width: 560px;
@@ -357,7 +555,6 @@ video {
     }
 }
 
-/* Tablets / pantallas estrechas (<= 1050px): oculta el culturista y centra todo */
 @media (max-width: 1050px) {
     .plan-side-image {
         display: none;
@@ -366,9 +563,16 @@ video {
     .plan-section {
         margin-left: 0;
     }
+
+    .content {
+        min-height: auto;
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-/* Móvil (<= 720px): simplifica el header y ajusta paddings */
 @media (max-width: 720px) {
     .nav-links>div {
         display: none;
@@ -378,18 +582,46 @@ video {
         margin-left: 0;
     }
 
-    .content {
-        padding: 60px 16px;
-    }
-
-    .plan-card {
-        padding: 24px 20px;
+    .legacy-section {
+        min-height: auto;
+        background:
+            linear-gradient(180deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0.86) 100%),
+            url('./background.png') center / cover no-repeat;
     }
 
     .plan-card-footer {
         flex-direction: column;
         align-items: stretch;
         text-align: center;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero-content .cta-button {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .plan-card {
+        border-width: 2px;
     }
 }
 
